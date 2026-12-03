@@ -4,9 +4,9 @@ RUN apt-get update && apt-get install -y libc6-dev make curl --no-install-recomm
 
 ENV JRUBY_VERSION=9.4.17.0
 ENV JRUBY_SNAPSHOT_VERSION=9.4.17.0-SNAPSHOT
-ENV JRUBY_SNAPSHOT_TIMESTAMP=20261123.200425
-ENV JRUBY_SNAPSHOT_BUILDNUMBER=1
-ENV JRUBY_SHA256=af1217d3c5cddaa0effd0dc4c8ccd8378b6a67e5f11aec77c3a2fc9b45bb0453
+ENV JRUBY_SNAPSHOT_TIMESTAMP=20261203.174048
+ENV JRUBY_SNAPSHOT_BUILDNUMBER=2
+ENV JRUBY_SHA256=f0db566a0ae34d570211f9915e0fc878f5db51aaf79ff88feb14db001c36c178
 RUN mkdir /opt/jruby \
   && curl -fSL https://central.sonatype.com/repository/maven-snapshots/org/jruby/jruby-dist/${JRUBY_SNAPSHOT_VERSION}/jruby-dist-${JRUBY_VERSION}-${JRUBY_SNAPSHOT_TIMESTAMP}-${JRUBY_SNAPSHOT_BUILDNUMBER}-bin.tar.gz -o /tmp/jruby.tar.gz \
   && echo "$JRUBY_SHA256 /tmp/jruby.tar.gz" | sha256sum -c - \

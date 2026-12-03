@@ -2,11 +2,11 @@ FROM eclipse-temurin:25-jre-noble
 
 RUN apt-get update && apt-get install -y libc6-dev make curl --no-install-recommends && rm -rf /var/lib/apt/lists/*
 
-ENV JRUBY_VERSION=10.0.8.0
-ENV JRUBY_SNAPSHOT_VERSION=10.0.8.0-SNAPSHOT
-ENV JRUBY_SNAPSHOT_TIMESTAMP=20260921.225930
-ENV JRUBY_SNAPSHOT_BUILDNUMBER=1
-ENV JRUBY_SHA256=7d61decdca45360c44926d0449d5d5f32c365f29a103ae451dae517662a59efa
+ENV JRUBY_VERSION=10.0.9.0
+ENV JRUBY_SNAPSHOT_VERSION=10.0.9.0-SNAPSHOT
+ENV JRUBY_SNAPSHOT_TIMESTAMP=20261203.174119
+ENV JRUBY_SNAPSHOT_BUILDNUMBER=3
+ENV JRUBY_SHA256=a0aaa92df4879ac717f04126bb628da7f1bb4c8af15934fef3fcf3a7c1e06f6b
 RUN mkdir /opt/jruby \
   && curl -fSL https://central.sonatype.com/repository/maven-snapshots/org/jruby/jruby-dist/${JRUBY_SNAPSHOT_VERSION}/jruby-dist-${JRUBY_VERSION}-${JRUBY_SNAPSHOT_TIMESTAMP}-${JRUBY_SNAPSHOT_BUILDNUMBER}-bin.tar.gz -o /tmp/jruby.tar.gz \
   && echo "$JRUBY_SHA256 /tmp/jruby.tar.gz" | sha256sum -c - \

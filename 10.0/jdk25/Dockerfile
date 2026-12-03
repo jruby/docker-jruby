@@ -2,8 +2,8 @@ FROM eclipse-temurin:25-jdk-noble
 
 RUN apt-get update && apt-get install -y libc6-dev make curl --no-install-recommends && rm -rf /var/lib/apt/lists/*
 
-ENV JRUBY_VERSION=10.0.8.0
-ENV JRUBY_SHA256=e33cd86d198d695bd67dc867daf4c31bced385a9f138a00c47f7c12aa1f4e789
+ENV JRUBY_VERSION=10.0.8.1
+ENV JRUBY_SHA256=67cbcdc5b75788db2d761ee24fdd3e5767617bc5b28cb30efd261f6d59a34c5e
 RUN mkdir /opt/jruby \
   && curl -fSL https://repo1.maven.org/maven2/org/jruby/jruby-dist/${JRUBY_VERSION}/jruby-dist-${JRUBY_VERSION}-bin.tar.gz -o /tmp/jruby.tar.gz \
   && echo "$JRUBY_SHA256 /tmp/jruby.tar.gz" | sha256sum -c - \
